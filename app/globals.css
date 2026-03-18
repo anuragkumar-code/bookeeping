@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sidebar-width: 260px;
+    --topbar-height: 60px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-neutral-900 bg-neutral-50;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400;
+  }
+}
+
+@layer components {
+  /* Card */
+  .card {
+    @apply bg-white rounded-xl shadow-card border border-neutral-100;
+  }
+
+  .card-hover {
+    @apply card transition-shadow duration-200 hover:shadow-card-hover cursor-pointer;
+  }
+
+  /* Button base */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-medium
+           transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-1
+           disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+
+  .btn-sm  { @apply btn text-sm px-3 py-1.5 h-8; }
+  .btn-md  { @apply btn text-sm px-4 py-2 h-9; }
+  .btn-lg  { @apply btn text-base px-5 py-2.5 h-11; }
+
+  .btn-primary {
+    @apply btn-md bg-primary-600 text-white hover:bg-primary-700
+           focus:ring-primary-500 active:bg-primary-800;
+  }
+
+  .btn-secondary {
+    @apply btn-md bg-white text-neutral-700 border border-neutral-200
+           hover:bg-neutral-50 focus:ring-neutral-300;
+  }
+
+  .btn-ghost {
+    @apply btn-md text-neutral-600 hover:bg-neutral-100 focus:ring-neutral-200;
+  }
+
+  .btn-danger {
+    @apply btn-md bg-danger-600 text-white hover:bg-danger-700 focus:ring-danger-500;
+  }
+
+  /* Input */
+  .input {
+    @apply block w-full rounded-lg border border-neutral-200 bg-white px-3 py-2
+           text-sm text-neutral-900 placeholder-neutral-400
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-colors duration-150;
+  }
+
+  .input-error {
+    @apply border-danger-500 focus:ring-danger-500;
+  }
+
+  /* Label */
+  .label {
+    @apply block text-sm font-medium text-neutral-700 mb-1.5;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .badge-green   { @apply badge bg-success-100 text-success-700; }
+  .badge-yellow  { @apply badge bg-warning-100 text-warning-700; }
+  .badge-red     { @apply badge bg-danger-100 text-danger-700; }
+  .badge-blue    { @apply badge bg-info-100 text-info-600; }
+  .badge-gray    { @apply badge bg-neutral-100 text-neutral-600; }
+  .badge-purple  { @apply badge bg-primary-100 text-primary-700; }
+
+  /* Skeleton */
+  .skeleton {
+    @apply bg-neutral-200 rounded animate-skeleton-pulse;
+  }
+
+  /* Sheet overlay */
+  .sheet-overlay {
+    @apply fixed inset-0 bg-black/30 z-40 backdrop-blur-sm;
+  }
+
+  .sheet-panel {
+    @apply fixed top-0 right-0 h-full bg-white shadow-sheet z-50
+           animate-slide-in-right overflow-y-auto;
+  }
+
+  /* Sidebar item */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+           text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900
+           transition-colors duration-150 cursor-pointer;
+  }
+
+  .sidebar-item-active {
+    @apply sidebar-item bg-primary-50 text-primary-700 hover:bg-primary-50 hover:text-primary-700;
+  }
+
+  /* Section header */
+  .section-header {
+    @apply flex items-center justify-between mb-6;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-neutral-900;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-neutral-900;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
